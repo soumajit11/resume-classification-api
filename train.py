@@ -3,6 +3,7 @@ import pickle
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.model_selection import cross_val_score
 from sklearn.metrics import classification_report, accuracy_score
 from preprocess import clean_text
 
@@ -36,6 +37,8 @@ y_pred = model.predict(X_test)
 print("Accuracy:", accuracy_score(y_test, y_pred))
 print("\nClassification Report:\n")
 print(classification_report(y_test, y_pred))
+scores = cross_val_score(model, X_vectorized, y, cv=5)
+print("Cross-validation accuracy:", scores.mean())
 
 # Save model and vectorizer
 with open("model/model.pkl", "wb") as f:

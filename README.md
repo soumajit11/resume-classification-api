@@ -89,3 +89,5 @@ Example response:
 ---
 
 Built as a portfolio project to demonstrate NLP, Machine Learning, and API deployment skills.
+
+Note: High accuracy is due to structured dataset. Real-world resumes would require larger datasets and advanced NLP techniques.
